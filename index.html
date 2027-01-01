@@ -14,17 +14,30 @@ header{background:linear-gradient(135deg,#134e5e,#71b280);color:#fff;padding:2.5
 nav{background:var(--escuro);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:.5rem;position:sticky;top:0;z-index:10}
 nav a{color:#fff;text-decoration:none;padding:.45rem .7rem;border-radius:.5rem;font-size:.85rem}
 nav a:hover,nav a.ativo{background:var(--rosa)}
-main{max-width:720px;margin:0 auto;padding:2rem 1rem}
+main{max-width:720px;margin:0 auto;padding:0}
+main a{color:#005e70;text-underline-offset:3px}
+@media(max-width:460px){main .card{padding:1rem}main .stats{gap:.5rem}main .stats div{flex:1 1 0;min-width:0;padding:.55rem .25rem;font-size:.82rem;overflow-wrap:anywhere}}
 .card{background:#fff;border-radius:1rem;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
 .card h2{color:#134e5e;margin-bottom:.6rem}
 label{display:block;font-size:.85rem;margin-top:.7rem;color:#555}
 input,select{width:100%;padding:.6rem;border:2px solid #eee;border-radius:.5rem;margin-top:.2rem;font-size:1rem}
-button.salvar{background:#71b280;color:#fff;border:none;padding:.8rem 1.6rem;border-radius:2rem;font-size:1rem;cursor:pointer;margin-top:1rem}
+button.salvar{background:#236742;color:#fff;border:none;padding:.8rem 1.6rem;border-radius:2rem;font-size:1rem;cursor:pointer;margin-top:1rem}
 .stats{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:1rem}
 .stats div{background:var(--areia);border-radius:.75rem;padding:.8rem 1.2rem;text-align:center;min-width:110px}
 .stats strong{display:block;font-size:1.4rem;color:#2e7d32}
 .reg{background:var(--areia);border-radius:.75rem;padding:.9rem;margin:.5rem 0;display:flex;justify-content:space-between;align-items:center}
-.reg .del{background:none;border:none;cursor:pointer;color:var(--rosa);font-size:1.1rem}
+.reg>div,.stats strong{min-width:0;overflow-wrap:anywhere}
+.stats div{max-width:100%}
+.reg .del{background:none;border:none;cursor:pointer;color:#992744;font-size:1.1rem;min-width:44px;min-height:44px}
+button.salvar:disabled{background:#555;cursor:not-allowed}
+#aviso:not(:empty){margin-top:.6rem;font-weight:600}
+#aviso.erro{color:#912343}
+.card p+p,.card details,.card details+p{margin-top:.7rem}
+.card details summary{font-weight:bold;cursor:pointer}
+.card details p{line-height:1.55;margin-top:.4rem}
+#asf-network-bar{position:static;background:#0e2439;padding:1rem;gap:.5rem}
+#asf-network-bar a{background:#203b53;display:flex;align-items:center;min-height:44px}
+#asf-network-bar a:focus-visible{outline:3px solid #f4d03f;outline-offset:3px}
 .badge{display:inline-block;background:#dff0d8;color:#2e7d32;border-radius:1rem;padding:.3rem .9rem;font-weight:bold;margin-top:.5rem}
 footer{background:var(--escuro);color:#cfe;padding:1.5rem;text-align:center;font-size:.85rem;margin-top:2rem}
 footer a{color:#ff9ec0}
@@ -34,16 +47,53 @@ footer a{color:#ff9ec0}
 </script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="ASF — Associação de Surf Feminino">
-<meta name="keywords" content="limpeza de praia, mutirão praia, surf sustentável, protetor solar reef safe, poluição marinha plástico, eco surf">
+<meta name="keywords" content="limpeza de praia, mutirão praia, surf sustentável, proteção solar, poluição marinha plástico, eco surf">
 <meta name="theme-color" content="#134e5e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASF — Associação de Surf Feminino">
 <meta property="og:title" content="ASF Eco — Limpeza de Praias e Surf Sustentável">
-<meta property="og:description" content="Registre mutirões, acumule eco-pontos e aprenda a proteger o oceano: dados reais sobre poluição marinha e desafios renovados a cada 5 dias.">
+<meta property="og:description" content="Registre ações de limpeza neste navegador, acompanhe seus eco-pontos e descubra um novo desafio a cada 5 dias.">
 <meta property="og:url" content="https://eco.asf.surf/">
 <meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto plástico vai para o oceano por ano?","acceptedAnswer":{"@type":"Answer","text":"Segundo estimativas usadas pela ONU Meio Ambiente, cerca de 11 milhões de toneladas de plástico entram nos oceanos por ano — o equivalente a um caminhão de lixo por minuto. Sem mudanças, esse volume pode triplicar até 2040."}},{"@type":"Question","name":"O que é protetor solar reef-safe?","acceptedAnswer":{"@type":"Answer","text":"É o protetor solar sem oxibenzona e octinoxato, substâncias associadas ao branqueamento de corais. Prefira fórmulas minerais com óxido de zinco ou dióxido de titânio e, sempre que possível, proteção física como lycra UV."}},{"@type":"Question","name":"Como organizar um mutirão de limpeza de praia?","acceptedAnswer":{"@type":"Answer","text":"Escolha uma praia e horário de maré baixa, divulgue com antecedência, providencie luvas e sacos resistentes, pese o lixo ao final para medir o impacto e destine os recicláveis corretamente. Registre o resultado para acompanhar a evolução."}},{"@type":"Question","name":"Quanto tempo o lixo comum demora para se decompor no mar?","acceptedAnswer":{"@type":"Answer","text":"Garrafa plástica: cerca de 450 anos. Linhas de pesca podem permanecer no ambiente por muito tempo e prender animais. Sacola plástica: 10 a 20 anos (virando microplástico). Lata de alumínio: 80 a 100 anos. Papel: 2 a 6 semanas."}}]}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como evitar que o plástico chegue ao mar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leve sua garrafa reutilizável e guarde as embalagens até encontrar uma lixeira adequada. A chuva pode levar resíduos das ruas para rios e praias."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo o plástico fica no oceano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não há um prazo único. O sol e as ondas podem fragmentar o plástico em pedaços cada vez menores, os microplásticos, que podem permanecer no ambiente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como proteger a pele e cuidar dos corais?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use protetor solar, reaplique conforme o rótulo e combine com roupas de proteção UV e sombra. Os efeitos dos filtros solares sobre os corais ainda estão em estudo. A expressão “reef-safe” no rótulo, por si só, não garante que o produto seja inofensivo à vida marinha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como organizar um mutirão de limpeza de praia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combine a coleta e o destino dos resíduos com a equipe local. Leve luvas e sacos resistentes. Deixe objetos cortantes, linhas de pesca e redes onde estão e avise a equipe. Ao final, pese os resíduos coletados e registre a ação."
+      }
+    }
+  ]
+}
 </script>
 <meta property="og:image" content="https://acarolmourad-commits.github.io/thumbnails/asf-eco.jpg">
 <meta property="og:image:width" content="1200">
@@ -58,67 +108,179 @@ footer a{color:#ff9ec0}
 <header><h1>🌱 ASF Eco</h1><p>Limpeza de praias e sustentabilidade no surf feminino</p></header>
 
 <main>
-<div class="card"><h2>🗓️ Desafio eco do ciclo <span style="font-size:11px;background:#71b280;color:#fff;padding:2px 8px;border-radius:12px;vertical-align:middle">renova a cada 5 dias</span></h2>
+<div class="card"><h2>🗓️ Desafio eco do ciclo <span style="display:inline-block;white-space:nowrap;font-size:12px;background:#236742;color:#fff;padding:2px 8px;border-radius:12px;vertical-align:middle">renova a cada 5 dias</span></h2>
 <p id="eco-t" style="font-weight:700">…</p><p id="eco-d" style="margin-top:.3rem;font-size:.95rem;color:#444">…</p>
-<p id="eco-em" style="font-size:.75rem;color:#888;margin-top:.4rem"></p>
+<p id="eco-em" style="font-size:.85rem;color:#526879;margin-top:.4rem"></p>
 <p style="margin-top:.7rem;font-size:.9rem"><strong>Em qualquer desafio:</strong> não toque em anzóis, linhas com anzol ou redes emaranhadas. Avise a equipe responsável pelo local. Se houver um animal preso, mantenha distância, não tente soltá-lo e acione o órgão ambiental ou a equipe de resgate de fauna da região. Consulte as orientações do ICMBio sobre <a href="https://www.gov.br/icmbio/pt-br/assuntos/noticias/da-limpeza-de-praias-a-conscientizacao-ambiental-unidades-de-conservacao-atuam-no-enfrentamento-do-lixo-oceanico">resíduos na praia</a> e <a href="https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/mamiferos-aquaticos/desenredamento-de-cetaceos/desenredamento-de-cetaceos">baleias presas em redes</a>.</p></div>
 <div class="card"><h2>Seu impacto 🌎</h2><div class="stats">
-<div><strong id="kg">0</strong>kg coletados</div><div><strong id="acoes">0</strong>ações</div><div><strong id="pontos">0</strong>eco-pontos</div>
+<div><strong id="kg">0</strong>kg coletados</div><div><strong id="acoes">0</strong><span id="unidade">ações</span></div><div><strong id="pontos">0</strong>eco-pontos</div>
 </div><div style="text-align:center"><span class="badge" id="badge">🌱 Semente</span></div></div>
 <div class="card"><h2>Registrar ação ♻️</h2>
-<label>Data</label><input type="date" id="data">
-<label>Praia</label><input type="text" id="praia" placeholder="Ex.: Maresias">
-<label>Tipo de ação</label><select id="tipo"><option>Mutirão de limpeza</option><option>Coleta individual</option><option>Reciclagem</option><option>Educação ambiental</option></select>
-<label>Lixo coletado (kg)</label><input type="number" id="peso" min="0" step="0.1" placeholder="2.5">
-<button class="salvar" onclick="salvar()">Registrar</button>
-<p style="margin-top:.7rem;font-size:.85rem;color:#777">Organize mutirões pela <a href="https://comunidade.asf.surf/">Comunidade</a> e divulgue nos <a href="https://asf.surf/calendario/">Eventos</a>.</p>
+<p id="local">As ações ficam salvas apenas neste navegador. Se você limpar os dados do site, perderá o histórico.</p>
+<form id="registro" aria-describedby="local">
+<label for="data">Data</label><input type="date" id="data" required>
+<label for="praia">Praia</label><input type="text" id="praia" placeholder="Ex.: Maresias">
+<label for="tipo">Tipo de ação</label><select id="tipo"><option>Mutirão de limpeza</option><option>Coleta individual</option><option>Reciclagem</option><option>Educação ambiental</option></select>
+<label for="peso">Lixo coletado (kg)</label><input type="number" id="peso" min="0" step="0.1" placeholder="2.5">
+<button class="salvar" type="submit" disabled>Registrar</button>
+</form>
+<p id="aviso" role="status" aria-live="polite"></p>
+<noscript>Ative o JavaScript para registrar ações e consultar seu histórico.</noscript>
+<p style="margin-top:.7rem;font-size:.9rem;color:#526879">Conheça a <a href="https://comunidade.asf.surf/">Comunidade</a> e consulte a <a href="https://asf.surf/calendario/">agenda de eventos</a>.</p>
 </div>
 <div class="card"><h2>Histórico 📋</h2><div id="lista"></div></div>
-<div class="card"><h2>🌊 Poluição marinha: dados reais</h2>
-<ul style="margin:.4rem 0 0 1.2rem;font-size:.95rem;color:#444;line-height:1.7">
-<li><b>11 milhões de toneladas</b> de plástico entram nos oceanos por ano (estimativa usada pela ONU Meio Ambiente)</li>
-<li><b>Garrafa plástica:</b> ~450 anos para se decompor — virando microplástico</li>
-<li><b>Linha de pesca:</b> pode permanecer no ambiente por muito tempo e prender animais.</li>
-<li><b>80% do lixo marinho</b> vem de fontes em terra — ou seja, dá para cortar na fonte</li>
-<li><b>Protetor solar comum:</b> oxibenzona e octinoxato são associados ao branqueamento de corais — prefira mineral (reef-safe)</li>
-</ul></div>
-<div class="card"><h2>Surf sustentável 🏄‍♀️</h2><p>O oceano é nossa casa. Prefira protetor solar reef-safe, pranchas eco (ver <a href="https://equipamento.asf.surf/">Equipamento</a>) e deixe a praia sempre melhor do que encontrou. Cada kg coletado vale 10 eco-pontos!</p></div>
-<div class="card"><h2>♻️ Bloco Ecológico Phenix Teccel</h2>
-<p><strong>O que é?</strong> Bloco de PU (poliuretano) da <strong>Phenix Teccel</strong> para shaping de pranchas — feito com <strong>poliol vegetal</strong> (50% derivado de plantas) + <strong>MDI</strong>, atendendo especificações mundiais de segurança ambiental. Um bloco de PU excelente em qualidade e sustentabilidade.</p>
-<p style="margin-top:.7rem"><strong>Benefícios ambientais:</strong></p>
-<ul style="margin-top:.4rem;padding-left:1.3rem;font-size:.95rem;color:#444">
-<li>🌿 50% do poliol derivado de fontes vegetais</li>
-<li>♻️ 100% reciclável</li>
-<li>🌍 Atende normas internacionais de segurança</li>
-<li>🧊 Produção sem CFC</li>
-<li>💧 Reduz o consumo de água</li>
-<li>🎯 Mais durável que EPS comum</li>
-</ul>
-<p style="margin-top:.7rem;font-size:.85rem;color:#2e7d32">✅ Eco-friendly: uma escolha consciente para shapers e para o oceano.</p>
-<p style="margin-top:.7rem;font-size:.9rem">📸 Acompanhe a Teccel no Instagram: <a href="https://www.instagram.com/phenixteccel" target="_blank" style="color:var(--rosa);font-weight:bold">@phenixteccel</a></p>
+<div class="card"><h2>🌊 Cuidados com a praia</h2>
+<details><summary>Como evitar que o plástico chegue ao mar?</summary><p>Leve sua garrafa reutilizável e guarde as embalagens até encontrar uma lixeira adequada. A chuva pode levar resíduos das ruas para rios e praias.</p></details>
+<details><summary>Quanto tempo o plástico fica no oceano?</summary><p>Não há um prazo único. O sol e as ondas podem fragmentar o plástico em pedaços cada vez menores, os microplásticos, que podem permanecer no ambiente.</p></details>
+<details><summary>Como proteger a pele e cuidar dos corais?</summary><p>Use protetor solar, reaplique conforme o rótulo e combine com roupas de proteção UV e sombra. Os efeitos dos filtros solares sobre os corais ainda estão em estudo. A expressão “reef-safe” no rótulo, por si só, não garante que o produto seja inofensivo à vida marinha.</p></details>
+<details><summary>Como organizar um mutirão de limpeza de praia?</summary><p>Combine a coleta e o destino dos resíduos com a equipe local. Leve luvas e sacos resistentes. Deixe objetos cortantes, linhas de pesca e redes onde estão e avise a equipe. Ao final, pese os resíduos coletados e registre a ação.</p></details>
+<p>Saiba mais sobre <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/o-que-dezembro-questoes-climaticas-e-protetor-solar-tem-a-ver-com-sua-saude">proteção solar na Anvisa</a>. A NOAA explica em inglês os efeitos dos <a href="https://oceanservice.noaa.gov/news/sunscreen-corals.html">filtros solares nos corais</a> e do <a href="https://marinedebris.noaa.gov/what-marine-debris/plastic">plástico no oceano</a>.</p>
+</div>
+<div class="card"><h2>Surf sustentável 🏄‍♀️</h2>
+<p>Cada ação registrada vale 5 eco-pontos, mais 10 por quilo coletado. Você também pode registrar uma ação de educação ambiental sem informar um peso.</p>
+</div>
+<div class="card"><h2>♻️ Como escolher e descartar uma prancha</h2>
+<p>Antes de encomendar uma prancha, pergunte ao shaper quais materiais compõem o bloco e o revestimento. Peça a ficha técnica e os documentos que sustentam as informações ambientais do fabricante.</p>
+<p>Se a prancha estiver danificada, veja se é possível repará-la. Para descartá-la, confirme com o serviço de coleta da sua cidade se ele recebe a prancha inteira ou apenas determinados materiais.</p>
+<p>Consulte o guia <a href="https://equipamento.asf.surf/">ASF Equipamento</a>. Para dúvidas sobre blocos da Phenix Teccel, fale com o <a href="https://www.instagram.com/phenixteccel" target="_blank" rel="noopener">fabricante</a>.</p>
 </div>
 </main>
+<nav id="asf-network-bar" aria-label="Continue na rede ASF">
+  <a href="https://asf.surf/">🏄 App principal ASF</a>
+  <a href="https://asf.surf/guia-apps.html">🗺️ Ver todos os apps</a>
+  <a href="https://asf.surf/parcerias/">🤝 Parceiros e benefícios</a>
+  <a href="https://previsao.asf.surf/">🌊 ASF Previsão</a>
+  <a href="https://praias.asf.surf/">🏖️ ASF Praias</a>
+  <a href="https://mapa.asf.surf/">🗺️ ASF Mapa</a>
+  <a href="https://atlas.asf.surf/">🧭 ASF Atlas</a>
+  <a href="https://alerta.asf.surf/">🚨 ASF Alerta</a>
+  <a href="https://ponto.asf.surf/">📍 ASF Ponto</a>
+</nav>
 <footer>Parte do ecossistema <a href="https://asf.surf/">ASF — Associação de Surf Feminino</a> · Publicado via GitHub Pages</footer>
 <script>
-let regs=JSON.parse(localStorage.getItem('asfeco')||'[]');
-document.getElementById('data').valueAsDate=new Date();
-function salvar(){
- const r={data:document.getElementById('data').value,praia:document.getElementById('praia').value||'—',
- tipo:document.getElementById('tipo').value,peso:+document.getElementById('peso').value||0};
- if(!r.data){alert('Informe a data');return;}
- regs.unshift(r);localStorage.setItem('asfeco',JSON.stringify(regs));render();
- document.getElementById('praia').value='';document.getElementById('peso').value='';
-}
-function del(i){regs.splice(i,1);localStorage.setItem('asfeco',JSON.stringify(regs));render();}
-function render(){
- const kg=regs.reduce((s,r)=>s+r.peso,0),pts=Math.round(kg*10)+regs.length*5;
- document.getElementById('kg').textContent=Math.round(kg*10)/10;
- document.getElementById('acoes').textContent=regs.length;
- document.getElementById('pontos').textContent=pts;
- document.getElementById('badge').textContent=pts>=500?'🐋 Guardiã do Oceano':pts>=200?'🐬 Protetora dos Mares':pts>=50?'🌿 Eco-Surfista':'🌱 Semente';
- document.getElementById('lista').innerHTML=regs.map((r,i)=>`<div class="reg"><div><strong>${r.tipo}</strong> — ${r.praia}<br><small>${r.data} · ${r.peso} kg</small></div><button class="del" onclick="del(${i})">🗑</button></div>`).join('')||'<p style="color:#777">Nenhuma ação registrada ainda.</p>';
-}
-render();
+(function () {
+  const chave = 'asfeco';
+  const porId = id => document.getElementById(id);
+  const lista = porId('lista');
+  const botao = document.querySelector('#registro .salvar');
+  const aviso = porId('aviso');
+  let registros = [];
+  let original;
+
+  function informar(mensagem, erro = false) {
+    aviso.classList.toggle('erro', erro);
+    aviso.textContent = mensagem;
+  }
+
+  function valido(r) {
+    return r && typeof r.data === 'string' && typeof r.praia === 'string' &&
+      typeof r.tipo === 'string' &&
+      (typeof r.peso === 'number' || (typeof r.peso === 'string' && r.peso.trim() !== '')) &&
+      Number.isFinite(Number(r.peso));
+  }
+
+  function carregar() {
+    try {
+      original = localStorage.getItem(chave);
+      const dados = original === null ? [] : JSON.parse(original);
+      if (!Array.isArray(dados) || !dados.every(valido)) throw new Error();
+      registros = dados;
+    } catch {
+      botao.disabled = true;
+      informar('Histórico indisponível. Verifique o armazenamento do navegador e recarregue a página. Nenhum registro foi alterado.', true);
+      lista.textContent = 'Não foi possível ler os registros salvos.';
+      for (const id of ['kg', 'acoes', 'pontos', 'badge']) porId(id).textContent = '—';
+      return;
+    }
+    botao.disabled = false;
+    render();
+  }
+
+  function gravar(novos) {
+    try {
+      // Evita substituir alterações já salvas por outra aba.
+      if (localStorage.getItem(chave) !== original) {
+        carregar();
+        if (!botao.disabled) informar('O histórico mudou em outra aba. Confira a lista e repita a ação.', true);
+        return false;
+      }
+      const texto = JSON.stringify(novos);
+      localStorage.setItem(chave, texto);
+      original = texto;
+    } catch {
+      informar('Não foi possível salvar a alteração. Confira o espaço livre e as permissões do navegador.', true);
+      return false;
+    }
+    registros = novos;
+    render();
+    return true;
+  }
+
+  function render() {
+    const kg = registros.reduce((s, r) => s + Number(r.peso), 0);
+    const pontos = Math.round(kg * 10) + registros.length * 5;
+    porId('kg').textContent = Math.round(kg * 10) / 10;
+    porId('acoes').textContent = registros.length;
+    porId('unidade').textContent = registros.length === 1 ? 'ação' : 'ações';
+    porId('pontos').textContent = pontos;
+    porId('badge').textContent = pontos >= 500 ? '🐋 Guardiã do Oceano' :
+      pontos >= 200 ? '🐬 Protetora dos Mares' : pontos >= 50 ? '🌿 Eco-Surfista' : '🌱 Semente';
+
+    lista.replaceChildren();
+    if (!registros.length) lista.textContent = 'Nenhuma ação registrada ainda.';
+    registros.forEach((r, i) => {
+      const linha = document.createElement('div');
+      linha.className = 'reg';
+      const resumo = document.createElement('div');
+      const tipo = document.createElement('strong');
+      tipo.textContent = r.tipo;
+      const detalhes = document.createElement('small');
+      detalhes.textContent = r.data + ' · ' + r.peso + ' kg';
+      resumo.append(tipo, ' — ' + r.praia, document.createElement('br'), detalhes);
+      const excluir = document.createElement('button');
+      excluir.className = 'del';
+      excluir.type = 'button';
+      excluir.textContent = '🗑';
+      excluir.setAttribute('aria-label', 'Excluir ação de ' + r.data + ' em ' + r.praia);
+      excluir.addEventListener('click', () => {
+        if (!confirm('Excluir esta ação do histórico deste navegador?')) return;
+        if (gravar(registros.filter((_, pos) => pos !== i))) {
+          informar('Ação excluída.');
+          const botoes = lista.querySelectorAll('button');
+          (botoes[i] || botoes[i - 1] || botao).focus();
+        } else {
+          aviso.scrollIntoView({block: 'center'});
+        }
+      });
+      linha.append(resumo, excluir);
+      lista.append(linha);
+    });
+  }
+
+  const hoje = new Date();
+  porId('data').valueAsDate = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()));
+  porId('registro').addEventListener('submit', event => {
+    event.preventDefault();
+    if (botao.disabled) return;
+    const peso = Number(porId('peso').value);
+    if (!Number.isSafeInteger(Math.round(peso * 10)) || peso < 0) {
+      informar('Confira o peso em quilos.', true);
+      return;
+    }
+    const acao = {
+      data: porId('data').value,
+      praia: porId('praia').value.trim() || '—',
+      tipo: porId('tipo').value,
+      peso
+    };
+    if (gravar([acao, ...registros])) {
+      porId('praia').value = '';
+      porId('peso').value = '';
+      informar('Ação salva neste navegador.');
+    }
+  });
+  carregar();
+})();
 </script>
 
 <!-- ASF Ecossistema Nav v2 (rede completa, 21 sites) -->
@@ -154,7 +316,7 @@ render();
     var nav=document.createElement('nav');
     nav.className='asf-sat-nav';
     nav.setAttribute('aria-label','Ecossistema ASF');
-    nav.style.cssText='background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;position:sticky;top:0;z-index:10000;';
+    nav.style.cssText='background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;position:relative;';
     sites.forEach(function(s){
       var a=document.createElement('a');
       a.href=officialUrls[s[0]];
@@ -173,12 +335,12 @@ render();
 /* Desafio eco rotativo: muda automaticamente a cada 5 dias */
 const CICLO=5*24*60*60*1000;
 const ECO=[
- {t:'🚯 10 itens por sessão',d:'Neste ciclo, recolha 10 itens de lixo na praia a cada sessão de surf ou caminhada. Registre acima e veja seus eco-pontos crescerem.'},
- {t:'🧴 Troque para reef-safe',d:'Verifique o rótulo do seu protetor solar: se tiver oxibenzona ou octinoxato, planeje a troca por uma versão mineral (óxido de zinco/dióxido de titânio).'},
+ {t:'🚯 10 itens por sessão',d:'Neste ciclo, recolha 10 itens de lixo na praia a cada sessão de surf ou caminhada. Registre a ação e veja seus eco-pontos crescerem.'},
+ {t:'🧴 Prepare seu kit de proteção solar',d:'Confira as instruções de uso e reaplicação do protetor. Leve uma camiseta com proteção UV e planeje pausas à sombra.'},
  {t:'🥤 Zero descartável na praia',d:'Desafio do ciclo: leve garrafa reutilizável, lanche em pote e nada de embalagem descartável. Fotografe seu kit e inspire as manas.'},
  {t:'🎣 Onde descartar materiais de pesca?',d:'Descubra se há um ponto de descarte de materiais de pesca na região e compartilhe essa informação. Na praia, observe sem recolher linhas, anzóis ou redes.'},
  {t:'📣 Uma conversa conta',d:'Converse com 1 pessoa por dia do ciclo sobre lixo no mar — na praia, no trabalho, na família. Educação ambiental também é ação registrável aqui.'},
- {t:'♻️ Separe o reciclável',d:'Em cada coleta do ciclo, separe recicláveis dos rejeitos e destine corretamente. A reciclagem certa dobra o impacto do mutirão.'},
+ {t:'♻️ Separe o reciclável',d:'Em cada coleta do ciclo, separe recicláveis dos rejeitos e destine corretamente. Confirme quais materiais são aceitos pela coleta local.'},
  {t:'🌱 Mutirão relâmpago',d:'Combine com 2 ou 3 amigas um mutirão de 30 minutos neste ciclo. Meio quilo por pessoa já vira impacto coletivo real.'},
  {t:'🏄‍♀️ Deixe melhor',d:'Regra do ciclo: saia de cada praia deixando-a melhor do que encontrou — nem que seja um único item recolhido. Sempre.'}
 ];
@@ -191,7 +353,6 @@ document.getElementById('eco-em').textContent='🔄 Novo desafio em '+dias+(dias
 </script>
 
 <!-- ASF LGPD footer -->
-<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:.75"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</footer>
-<script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
+<footer style="margin-top:40px;padding:16px;text-align:center;font-size:12px;opacity:1"><a href="https://asf.surf/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://asf.surf/cookies.html" target="_blank" rel="noopener">Política de Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a> · ASF — Associação de Surf Feminino</footer>
 </body>
 </html>
